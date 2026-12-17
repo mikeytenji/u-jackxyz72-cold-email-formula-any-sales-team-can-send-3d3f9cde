@@ -39,4 +39,4 @@ Writes entry.txt to /output by default. Set MAKEFUN_OUTPUT_DIR to override (abso
 
 ## Validation
 
-The program checks the entry is 1-1000 characters, valid UTF-8, and not whitespace-only, exiting nonzero otherwise. Final entry: exactly 991 characters, ASCII-clean, deterministic across runs.
+The program checks the entry is 1-1000 characters, valid UTF-8, and not whitespace-only, exiting nonzero otherwise. It also validates placeholders: every bracketed field used in the subjects, opener, body, CTA, follow-up, and breakup must be defined in the Fill line (the three instruction placeholders - [Mechanism in 5 words], [short quote], [new tip tied to Trigger] - are an explicit exception list in the code), and every Fill field must be used at least once. After writing entry.txt it reads the file back and fails nonzero unless the bytes are identical and decode to exactly 991 characters. Final entry: exactly 991 characters, ASCII-clean, deterministic across runs.
